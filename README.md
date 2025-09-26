@@ -39,7 +39,7 @@ Guide Sir Flapsworth through the treacherous aetheric pillars by pressing **SPAC
 ## 🚀 Installation
 
 1. Clone this repository
-2. Open the project in Godot 4.x
+2. Open the project in Godot 4.5
 3. Run the project (F5)
 
 ```bash
