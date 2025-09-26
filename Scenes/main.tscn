@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://k6mtamh683wu"]
+
+[ext_resource type="Script" uid="uid://cwgsqkc6iwmsk" path="res://Scripts/game_manager.gd" id="1_8gbba"]
+[ext_resource type="PackedScene" uid="uid://d06d3oj7osvuh" path="res://Scenes/bird.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://ecvxhydi2700" path="res://Scripts/scrolling_background.gd" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://dxo85vo285oee" path="res://Assets/background.png" id="2_jjvhh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjvhh"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kry3j"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("1_jjvhh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background"]
+scale = Vector2(1.0465804, 1.0465807)
+texture = ExtResource("2_jjvhh")
+
+[node name="Borders" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders"]
+position = Vector2(0, -324)
+shape = SubResource("WorldBoundaryShape2D_jjvhh")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders"]
+position = Vector2(0, 319)
+shape = SubResource("WorldBoundaryShape2D_kry3j")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_8gbba")
+
+[node name="Bird" parent="." instance=ExtResource("1_jjgbg")]
+unique_name_in_owner = true
+position = Vector2(-316, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="EscButton" type="Button" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -60.0
+offset_right = 80.0
+offset_bottom = -20.0
+text = "ESC"
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = 100.0
+text = "PAUSE"
+
+[connection signal="pressed" from="UI/EscButton" to="GameManager" method="_on_esc_button_pressed"]
+[connection signal="pressed" from="UI/PauseButton" to="GameManager" method="_on_pause_button_pressed"]

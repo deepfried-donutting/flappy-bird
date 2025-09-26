@@ -1,0 +1,135 @@
+[gd_scene load_steps=6 format=3 uid="uid://bgdmmjxum1pot"]
+
+[ext_resource type="Texture2D" uid="uid://cnvntx1xxnajp" path="res://Assets/Pole.png" id="1_ofxp2"]
+[ext_resource type="Script" uid="uid://ds0ye7gquq5rv" path="res://Scripts/pole.gd" id="1_x01pd"]
+[ext_resource type="Script" uid="uid://c05omqwmapch7" path="res://Scripts/kill.gd" id="2_ie17u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ie17u"]
+radius = 4.12371
+height = 25.773188
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x01pd"]
+radius = 3.5876224
+height = 26.0
+
+[node name="Pole" type="Area2D"]
+script = ExtResource("1_x01pd")
+
+[node name="ScoreCollider" type="CollisionShape2D" parent="."]
+scale = Vector2(3.8800013, 3.8800013)
+shape = SubResource("CapsuleShape2D_ie17u")
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(3.8800013, 3.8800013)
+script = ExtResource("2_ie17u")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.02062394, 25.020615)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.02062394, 26.051533)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Area2D"]
+position = Vector2(0, 53)
+rotation = -3.1415925
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 52)
+rotation = -3.1415925
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.02062394, 77.08245)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.02062394, 78.09276)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.02062394, 105.17523)
+rotation = -3.1415925
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.02062394, 104.12367)
+rotation = -3.1415925
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.02062394, 129.14429)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.02062394, 130.1546)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D10" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.02062394, 156.97934)
+rotation = 3.1415927
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(5.258016e-13, 156.18552)
+rotation = 3.1415927
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.020625904, -25.494831)
+rotation = -3.1415925
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.020625904, -26.041214)
+rotation = -3.1415925
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Area2D"]
+position = Vector2(0, -53)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -52.5773)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Area2D"]
+position = Vector2(0, -77.04121)
+rotation = 3.1415925
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1.7472232e-13, -78.35049)
+rotation = -3.1415925
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Area2D"]
+position = Vector2(0, -105.13398)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1.7472232e-13, -104.38141)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D11" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.020624923, -129.10304)
+rotation = 3.1415927
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.020624923, -130.41232)
+rotation = 3.1415927
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[node name="Sprite2D12" type="Sprite2D" parent="Area2D"]
+position = Vector2(0.020624923, -156.9381)
+texture = ExtResource("1_ofxp2")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.020624923, -156.44325)
+shape = SubResource("CapsuleShape2D_x01pd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

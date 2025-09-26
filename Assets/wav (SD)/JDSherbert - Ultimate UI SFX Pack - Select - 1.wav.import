@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dsb2x7tqx4l2b"
+path="res://.godot/imported/JDSherbert - Ultimate UI SFX Pack - Select - 1.wav-844d0f5cdf58a1a67d9d120f80cd8ffb.sample"
+
+[deps]
+
+source_file="res://Assets/wav (SD)/JDSherbert - Ultimate UI SFX Pack - Select - 1.wav"
+dest_files=["res://.godot/imported/JDSherbert - Ultimate UI SFX Pack - Select - 1.wav-844d0f5cdf58a1a67d9d120f80cd8ffb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
